@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module models</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">models</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:d%3A%5Carhitecture%5Cmodels.py">d:\arhitecture\models.py</a></td></tr></table>
+    <p><span class="code">Модуль&nbsp;сутностей&nbsp;(Клієнт,&nbsp;Авто,&nbsp;Водій).<br>
+Демонструє&nbsp;принципи&nbsp;ISP&nbsp;та&nbsp;LSP.</span></p>
+<p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="abc.html#ABC">abc.ABC</a>(<a href="builtins.html#object">builtins.object</a>)
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="models.html#BaseDriver">BaseDriver</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="models.html#HumanDriver">HumanDriver</a>
+</dt></dl>
+</dd>
+<dt class="heading-text"><a href="models.html#Car">Car</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="models.html#ElectricCar">ElectricCar</a>(<a href="models.html#Car">Car</a>, <a href="interfaces.html#IBatteryChargeable">interfaces.IBatteryChargeable</a>)
+</dt><dt class="heading-text"><a href="models.html#GasCar">GasCar</a>(<a href="models.html#Car">Car</a>, <a href="interfaces.html#IEngineRepairable">interfaces.IEngineRepairable</a>)
+</dt></dl>
+</dd>
+</dl>
+</dd>
+<dt class="heading-text"><a href="builtins.html#object">builtins.object</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="models.html#Client">Client</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="BaseDriver">class <strong>BaseDriver</strong></a>(<a href="abc.html#ABC">abc.ABC</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#BaseDriver">BaseDriver</a>(name:&nbsp;str,&nbsp;car:&nbsp;models.<a href="#Car">Car</a>)<br>
+&nbsp;<br>
+Базовий&nbsp;клас&nbsp;водія&nbsp;(LSP).<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="models.html#BaseDriver">BaseDriver</a></dd>
+<dd><a href="abc.html#ABC">abc.ABC</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="BaseDriver-__init__"><strong>__init__</strong></a>(self, name: str, car: models.Car)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>__abstractmethods__</strong> = frozenset()</dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Car">class <strong>Car</strong></a>(<a href="abc.html#ABC">abc.ABC</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#Car">Car</a>(model:&nbsp;str)<br>
+&nbsp;<br>
+Базовий&nbsp;клас&nbsp;автомобіля.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="models.html#Car">Car</a></dd>
+<dd><a href="abc.html#ABC">abc.ABC</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="Car-__init__"><strong>__init__</strong></a>(self, model: str)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<dl><dt><a name="Car-drive"><strong>drive</strong></a>(self, distance: float) -&gt; None</dt></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>__abstractmethods__</strong> = frozenset({'drive'})</dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Client">class <strong>Client</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#Client">Client</a>(name:&nbsp;str,&nbsp;phone:&nbsp;str)<br>
+&nbsp;<br>
+<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="Client-__init__"><strong>__init__</strong></a>(self, name: str, phone: str)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="ElectricCar">class <strong>ElectricCar</strong></a>(<a href="models.html#Car">Car</a>, <a href="interfaces.html#IBatteryChargeable">interfaces.IBatteryChargeable</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#ElectricCar">ElectricCar</a>(model:&nbsp;str)<br>
+&nbsp;<br>
+ISP:&nbsp;Реалізує&nbsp;лише&nbsp;зарядку&nbsp;батареї.&nbsp;Не&nbsp;залежить&nbsp;від&nbsp;ремонту&nbsp;ДВЗ.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="models.html#ElectricCar">ElectricCar</a></dd>
+<dd><a href="models.html#Car">Car</a></dd>
+<dd><a href="interfaces.html#IBatteryChargeable">interfaces.IBatteryChargeable</a></dd>
+<dd><a href="abc.html#ABC">abc.ABC</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="ElectricCar-charge_battery"><strong>charge_battery</strong></a>(self) -&gt; None</dt></dl>
+
+<dl><dt><a name="ElectricCar-drive"><strong>drive</strong></a>(self, distance: float) -&gt; None</dt></dl>
+
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>__abstractmethods__</strong> = frozenset()</dl>
+
+<hr>
+Methods inherited from <a href="models.html#Car">Car</a>:<br>
+<dl><dt><a name="ElectricCar-__init__"><strong>__init__</strong></a>(self, model: str)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<hr>
+Data descriptors inherited from <a href="models.html#Car">Car</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="GasCar">class <strong>GasCar</strong></a>(<a href="models.html#Car">Car</a>, <a href="interfaces.html#IEngineRepairable">interfaces.IEngineRepairable</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#GasCar">GasCar</a>(model:&nbsp;str)<br>
+&nbsp;<br>
+ISP:&nbsp;Цей&nbsp;клас&nbsp;реалізує&nbsp;ремонт&nbsp;двигуна,&nbsp;але&nbsp;не&nbsp;змушений<br>
+реалізовувати&nbsp;непотрібний&nbsp;метод&nbsp;зарядки&nbsp;батареї.<br>
+LSP:&nbsp;Повністю&nbsp;замінює&nbsp;базовий&nbsp;клас&nbsp;<a href="#Car">Car</a>.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="models.html#GasCar">GasCar</a></dd>
+<dd><a href="models.html#Car">Car</a></dd>
+<dd><a href="interfaces.html#IEngineRepairable">interfaces.IEngineRepairable</a></dd>
+<dd><a href="abc.html#ABC">abc.ABC</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="GasCar-drive"><strong>drive</strong></a>(self, distance: float) -&gt; None</dt></dl>
+
+<dl><dt><a name="GasCar-repair_engine"><strong>repair_engine</strong></a>(self) -&gt; None</dt></dl>
+
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>__abstractmethods__</strong> = frozenset()</dl>
+
+<hr>
+Methods inherited from <a href="models.html#Car">Car</a>:<br>
+<dl><dt><a name="GasCar-__init__"><strong>__init__</strong></a>(self, model: str)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<hr>
+Data descriptors inherited from <a href="models.html#Car">Car</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="HumanDriver">class <strong>HumanDriver</strong></a>(<a href="models.html#BaseDriver">BaseDriver</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#HumanDriver">HumanDriver</a>(name:&nbsp;str,&nbsp;car:&nbsp;models.<a href="#Car">Car</a>)<br>
+&nbsp;<br>
+Звичайний&nbsp;водій&nbsp;(LSP).&nbsp;Може&nbsp;повноцінно&nbsp;замінити&nbsp;<a href="#BaseDriver">BaseDriver</a>.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="models.html#HumanDriver">HumanDriver</a></dd>
+<dd><a href="models.html#BaseDriver">BaseDriver</a></dd>
+<dd><a href="abc.html#ABC">abc.ABC</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="HumanDriver-accept_order"><strong>accept_order</strong></a>(self, trip_id: int)</dt></dl>
+
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>__abstractmethods__</strong> = frozenset()</dl>
+
+<hr>
+Methods inherited from <a href="models.html#BaseDriver">BaseDriver</a>:<br>
+<dl><dt><a name="HumanDriver-__init__"><strong>__init__</strong></a>(self, name: str, car: models.Car)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<hr>
+Data descriptors inherited from <a href="models.html#BaseDriver">BaseDriver</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table></td></tr></table>
+</body></html>

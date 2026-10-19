@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module trip</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">trip</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:d%3A%5Carhitecture%5Ctrip.py">d:\arhitecture\trip.py</a></td></tr></table>
+    <p><span class="code">Модуль&nbsp;поїздки.<br>
+Демонструє&nbsp;Single&nbsp;Responsibility&nbsp;Principle&nbsp;(SRP).</span></p>
+<p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="builtins.html#object">builtins.object</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="trip.html#Trip">Trip</a>
+</dt><dt class="heading-text"><a href="trip.html#TripReceiptGenerator">TripReceiptGenerator</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Trip">class <strong>Trip</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#Trip">Trip</a>(trip_id:&nbsp;int,&nbsp;client:&nbsp;models.Client,&nbsp;driver:&nbsp;models.BaseDriver,&nbsp;distance:&nbsp;float,&nbsp;cost:&nbsp;float)<br>
+&nbsp;<br>
+SRP&nbsp;(Принцип&nbsp;єдиної&nbsp;відповідальності):&nbsp;Цей&nbsp;клас&nbsp;відповідає&nbsp;ТІЛЬКИ<br>
+за&nbsp;зберігання&nbsp;даних&nbsp;конкретної&nbsp;поїздки.&nbsp;Він&nbsp;не&nbsp;займається&nbsp;друком&nbsp;чеків<br>
+або&nbsp;розсилкою&nbsp;повідомлень.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="Trip-__init__"><strong>__init__</strong></a>(self, trip_id: int, client: models.Client, driver: models.BaseDriver, distance: float, cost: float)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="TripReceiptGenerator">class <strong>TripReceiptGenerator</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code">SRP&nbsp;(Принцип&nbsp;єдиної&nbsp;відповідальності):&nbsp;Цей&nbsp;клас&nbsp;відповідає&nbsp;ТІЛЬКИ<br>
+за&nbsp;генерацію&nbsp;та&nbsp;друк&nbsp;квитанцій&nbsp;(чеків)&nbsp;для&nbsp;поїздки.&nbsp;Зміна&nbsp;формату&nbsp;чека<br>
+не&nbsp;вимагатиме&nbsp;змін&nbsp;у&nbsp;класі&nbsp;<a href="#Trip">Trip</a>.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="TripReceiptGenerator-generate_receipt"><strong>generate_receipt</strong></a>(self, trip: trip.Trip) -&gt; str</dt></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table></td></tr></table>
+</body></html>

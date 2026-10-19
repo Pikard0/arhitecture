@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module creational_patterns</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">creational_patterns</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:d%3A%5Carhitecture%5Ccreational_patterns.py">d:\arhitecture\creational_patterns.py</a></td></tr></table>
+    <p><span class="code">Породжувальні&nbsp;шаблони&nbsp;предметної&nbsp;області&nbsp;служби&nbsp;таксі.</span></p>
+<p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="builtins.html#object">builtins.object</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="creational_patterns.html#CarFactory">CarFactory</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="creational_patterns.html#ElectricCarFactory">ElectricCarFactory</a>
+</dt><dt class="heading-text"><a href="creational_patterns.html#GasCarFactory">GasCarFactory</a>
+</dt></dl>
+</dd>
+<dt class="heading-text"><a href="creational_patterns.html#CarPool">CarPool</a>
+</dt><dt class="heading-text"><a href="creational_patterns.html#DispatchCenter">DispatchCenter</a>
+</dt><dt class="heading-text"><a href="creational_patterns.html#Order">Order</a>
+</dt><dt class="heading-text"><a href="creational_patterns.html#OrderBuilder">OrderBuilder</a>
+</dt><dt class="heading-text"><a href="creational_patterns.html#TripRequest">TripRequest</a>
+</dt><dt class="heading-text"><a href="creational_patterns.html#VehicleFamilyFactory">VehicleFamilyFactory</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="creational_patterns.html#EcoFamilyFactory">EcoFamilyFactory</a>
+</dt><dt class="heading-text"><a href="creational_patterns.html#EconomyFamilyFactory">EconomyFamilyFactory</a>
+</dt></dl>
+</dd>
+</dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="CarFactory">class <strong>CarFactory</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code">Базова&nbsp;фабрика&nbsp;для&nbsp;створення&nbsp;автомобілів&nbsp;через&nbsp;Factory&nbsp;Method.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="CarFactory-create_car"><strong>create_car</strong></a>(self, model: 'str') -&gt; 'Car'</dt><dd><span class="code">Створює&nbsp;автомобіль&nbsp;заданої&nbsp;моделі&nbsp;у&nbsp;конкретній&nbsp;фабриці.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="CarPool">class <strong>CarPool</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#CarPool">CarPool</a>(cars:&nbsp;'list[Car]')&nbsp;-&amp;gt;&nbsp;'None'<br>
+&nbsp;<br>
+Object&nbsp;Pool&nbsp;для&nbsp;повторного&nbsp;використання&nbsp;обмеженого&nbsp;набору&nbsp;авто.<br>
+&nbsp;<br>
+Attributes:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;_available:&nbsp;Черга&nbsp;автомобілів,&nbsp;доступних&nbsp;для&nbsp;видачі.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="CarPool-__init__"><strong>__init__</strong></a>(self, cars: 'list[Car]') -&gt; 'None'</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<dl><dt><a name="CarPool-acquire"><strong>acquire</strong></a>(self) -&gt; 'Car'</dt><dd><span class="code">Видає&nbsp;вільний&nbsp;автомобіль&nbsp;або&nbsp;повідомляє,&nbsp;що&nbsp;пул&nbsp;порожній.</span></dd></dl>
+
+<dl><dt><a name="CarPool-release"><strong>release</strong></a>(self, car: 'Car') -&gt; 'None'</dt><dd><span class="code">Повертає&nbsp;автомобіль&nbsp;назад&nbsp;у&nbsp;пул&nbsp;доступних&nbsp;ресурсів.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="DispatchCenter">class <strong>DispatchCenter</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#DispatchCenter">DispatchCenter</a>()&nbsp;-&amp;gt;&nbsp;"'<a href="#DispatchCenter">DispatchCenter</a>'"<br>
+&nbsp;<br>
+Singleton:&nbsp;єдиний&nbsp;центр&nbsp;диспетчеризації&nbsp;замовлень.<br>
+&nbsp;<br>
+Attributes:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;active_orders:&nbsp;Кількість&nbsp;зареєстрованих&nbsp;активних&nbsp;замовлень.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="DispatchCenter-register_order"><strong>register_order</strong></a>(self) -&gt; 'int'</dt><dd><span class="code">Реєструє&nbsp;замовлення&nbsp;та&nbsp;повертає&nbsp;його&nbsp;порядковий&nbsp;номер.</span></dd></dl>
+
+<hr>
+Static methods defined here:<br>
+<dl><dt><a name="DispatchCenter-__new__"><strong>__new__</strong></a>(cls) -&gt; "'DispatchCenter'"</dt><dd><span class="code">Create&nbsp;and&nbsp;return&nbsp;a&nbsp;new&nbsp;<a href="builtins.html#object">object</a>.&nbsp;&nbsp;See&nbsp;help(type)&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>__annotations__</strong> = {'_instance': "Optional['DispatchCenter']"}</dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="EcoFamilyFactory">class <strong>EcoFamilyFactory</strong></a>(<a href="creational_patterns.html#VehicleFamilyFactory">VehicleFamilyFactory</a>)</td></tr>
+    
+<tr><td class="decor title-decor"><span class="code">&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="creational_patterns.html#EcoFamilyFactory">EcoFamilyFactory</a></dd>
+<dd><a href="creational_patterns.html#VehicleFamilyFactory">VehicleFamilyFactory</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="EcoFamilyFactory-create_car"><strong>create_car</strong></a>(self) -&gt; 'Car'</dt></dl>
+
+<dl><dt><a name="EcoFamilyFactory-create_payment"><strong>create_payment</strong></a>(self)</dt></dl>
+
+<hr>
+Data descriptors inherited from <a href="creational_patterns.html#VehicleFamilyFactory">VehicleFamilyFactory</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="EconomyFamilyFactory">class <strong>EconomyFamilyFactory</strong></a>(<a href="creational_patterns.html#VehicleFamilyFactory">VehicleFamilyFactory</a>)</td></tr>
+    
+<tr><td class="decor title-decor"><span class="code">&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="creational_patterns.html#EconomyFamilyFactory">EconomyFamilyFactory</a></dd>
+<dd><a href="creational_patterns.html#VehicleFamilyFactory">VehicleFamilyFactory</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="EconomyFamilyFactory-create_car"><strong>create_car</strong></a>(self) -&gt; 'Car'</dt></dl>
+
+<dl><dt><a name="EconomyFamilyFactory-create_payment"><strong>create_payment</strong></a>(self)</dt></dl>
+
+<hr>
+Data descriptors inherited from <a href="creational_patterns.html#VehicleFamilyFactory">VehicleFamilyFactory</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="ElectricCarFactory">class <strong>ElectricCarFactory</strong></a>(<a href="creational_patterns.html#CarFactory">CarFactory</a>)</td></tr>
+    
+<tr><td class="decor title-decor"><span class="code">&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="creational_patterns.html#ElectricCarFactory">ElectricCarFactory</a></dd>
+<dd><a href="creational_patterns.html#CarFactory">CarFactory</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="ElectricCarFactory-create_car"><strong>create_car</strong></a>(self, model: 'str') -&gt; 'Car'</dt><dd><span class="code">Створює&nbsp;автомобіль&nbsp;заданої&nbsp;моделі&nbsp;у&nbsp;конкретній&nbsp;фабриці.</span></dd></dl>
+
+<hr>
+Data descriptors inherited from <a href="creational_patterns.html#CarFactory">CarFactory</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="GasCarFactory">class <strong>GasCarFactory</strong></a>(<a href="creational_patterns.html#CarFactory">CarFactory</a>)</td></tr>
+    
+<tr><td class="decor title-decor"><span class="code">&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="creational_patterns.html#GasCarFactory">GasCarFactory</a></dd>
+<dd><a href="creational_patterns.html#CarFactory">CarFactory</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="GasCarFactory-create_car"><strong>create_car</strong></a>(self, model: 'str') -&gt; 'Car'</dt><dd><span class="code">Створює&nbsp;автомобіль&nbsp;заданої&nbsp;моделі&nbsp;у&nbsp;конкретній&nbsp;фабриці.</span></dd></dl>
+
+<hr>
+Data descriptors inherited from <a href="creational_patterns.html#CarFactory">CarFactory</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Order">class <strong>Order</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#Order">Order</a>(pickup:&nbsp;'str',&nbsp;destination:&nbsp;'str',&nbsp;distance:&nbsp;'float',&nbsp;tariff:&nbsp;'str',&nbsp;payment_method:&nbsp;'<a href="builtins.html#object">object</a>')&nbsp;-&amp;gt;&nbsp;None<br>
+&nbsp;<br>
+Готове&nbsp;замовлення&nbsp;таксі,&nbsp;створене&nbsp;Builder-ом.<br>
+&nbsp;<br>
+Attributes:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;pickup:&nbsp;Адреса&nbsp;початку&nbsp;маршруту.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;destination:&nbsp;Адреса&nbsp;завершення&nbsp;маршруту.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;distance:&nbsp;Дистанція&nbsp;у&nbsp;кілометрах.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;tariff:&nbsp;Обраний&nbsp;тариф.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;payment_method:&nbsp;Об'єкт&nbsp;способу&nbsp;оплати.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="Order-__eq__"><strong>__eq__</strong></a>(self, other)</dt><dd><span class="code">Return&nbsp;self==value.</span></dd></dl>
+
+<dl><dt><a name="Order-__init__"><strong>__init__</strong></a>(self, pickup: 'str', destination: 'str', distance: 'float', tariff: 'str', payment_method: 'object') -&gt; None</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<dl><dt><a name="Order-__repr__"><strong>__repr__</strong></a>(self)</dt><dd><span class="code">Return&nbsp;repr(self).</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>__annotations__</strong> = {'destination': 'str', 'distance': 'float', 'payment_method': 'object', 'pickup': 'str', 'tariff': 'str'}</dl>
+
+<dl><dt><strong>__dataclass_fields__</strong> = {'destination': Field(name='destination',type='str',default=&lt;dat...appingproxy({}),kw_only=False,_field_type=_FIELD), 'distance': Field(name='distance',type='float',default=&lt;data...appingproxy({}),kw_only=False,_field_type=_FIELD), 'payment_method': Field(name='payment_method',type='object',defaul...appingproxy({}),kw_only=False,_field_type=_FIELD), 'pickup': Field(name='pickup',type='str',default=&lt;dataclas...appingproxy({}),kw_only=False,_field_type=_FIELD), 'tariff': Field(name='tariff',type='str',default=&lt;dataclas...appingproxy({}),kw_only=False,_field_type=_FIELD)}</dl>
+
+<dl><dt><strong>__dataclass_params__</strong> = _DataclassParams(init=True,repr=True,eq=True,ord...rue,kw_only=False,slots=False,weakref_slot=False)</dl>
+
+<dl><dt><strong>__hash__</strong> = None</dl>
+
+<dl><dt><strong>__match_args__</strong> = ('pickup', 'destination', 'distance', 'tariff', 'payment_method')</dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="OrderBuilder">class <strong>OrderBuilder</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#OrderBuilder">OrderBuilder</a>()&nbsp;-&amp;gt;&nbsp;'None'<br>
+&nbsp;<br>
+Builder&nbsp;для&nbsp;покрокового&nbsp;створення&nbsp;та&nbsp;перевірки&nbsp;замовлення&nbsp;таксі.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="OrderBuilder-__init__"><strong>__init__</strong></a>(self) -&gt; 'None'</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<dl><dt><a name="OrderBuilder-build"><strong>build</strong></a>(self) -&gt; 'Order'</dt><dd><span class="code">Перевіряє&nbsp;обов'язкові&nbsp;дані&nbsp;та&nbsp;повертає&nbsp;готове&nbsp;замовлення.</span></dd></dl>
+
+<dl><dt><a name="OrderBuilder-distance"><strong>distance</strong></a>(self, value: 'float') -&gt; "'OrderBuilder'"</dt></dl>
+
+<dl><dt><a name="OrderBuilder-from_address"><strong>from_address</strong></a>(self, value: 'str') -&gt; "'OrderBuilder'"</dt></dl>
+
+<dl><dt><a name="OrderBuilder-payment"><strong>payment</strong></a>(self, value: 'object') -&gt; "'OrderBuilder'"</dt></dl>
+
+<dl><dt><a name="OrderBuilder-tariff"><strong>tariff</strong></a>(self, value: 'str') -&gt; "'OrderBuilder'"</dt></dl>
+
+<dl><dt><a name="OrderBuilder-to_address"><strong>to_address</strong></a>(self, value: 'str') -&gt; "'OrderBuilder'"</dt></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="TripRequest">class <strong>TripRequest</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#TripRequest">TripRequest</a>(pickup:&nbsp;'str',&nbsp;destination:&nbsp;'str',&nbsp;tariff:&nbsp;'str'&nbsp;=&nbsp;'Standard',&nbsp;passengers:&nbsp;'int'&nbsp;=&nbsp;1)&nbsp;-&amp;gt;&nbsp;None<br>
+&nbsp;<br>
+Prototype&nbsp;запиту&nbsp;на&nbsp;поїздку.<br>
+&nbsp;<br>
+Attributes:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;pickup:&nbsp;Адреса&nbsp;посадки&nbsp;клієнта.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;destination:&nbsp;Адреса&nbsp;призначення.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;tariff:&nbsp;Назва&nbsp;тарифу.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;passengers:&nbsp;Кількість&nbsp;пасажирів.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="TripRequest-__eq__"><strong>__eq__</strong></a>(self, other)</dt><dd><span class="code">Return&nbsp;self==value.</span></dd></dl>
+
+<dl><dt><a name="TripRequest-__init__"><strong>__init__</strong></a>(self, pickup: 'str', destination: 'str', tariff: 'str' = 'Standard', passengers: 'int' = 1) -&gt; None</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<dl><dt><a name="TripRequest-__repr__"><strong>__repr__</strong></a>(self)</dt><dd><span class="code">Return&nbsp;repr(self).</span></dd></dl>
+
+<dl><dt><a name="TripRequest-clone"><strong>clone</strong></a>(self, **changes: 'object') -&gt; "'TripRequest'"</dt><dd><span class="code">Створює&nbsp;незалежну&nbsp;копію&nbsp;запиту&nbsp;із&nbsp;заданими&nbsp;змінами.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>__annotations__</strong> = {'destination': 'str', 'passengers': 'int', 'pickup': 'str', 'tariff': 'str'}</dl>
+
+<dl><dt><strong>__dataclass_fields__</strong> = {'destination': Field(name='destination',type='str',default=&lt;dat...appingproxy({}),kw_only=False,_field_type=_FIELD), 'passengers': Field(name='passengers',type='int',default=1,def...appingproxy({}),kw_only=False,_field_type=_FIELD), 'pickup': Field(name='pickup',type='str',default=&lt;dataclas...appingproxy({}),kw_only=False,_field_type=_FIELD), 'tariff': Field(name='tariff',type='str',default='Standard...appingproxy({}),kw_only=False,_field_type=_FIELD)}</dl>
+
+<dl><dt><strong>__dataclass_params__</strong> = _DataclassParams(init=True,repr=True,eq=True,ord...rue,kw_only=False,slots=False,weakref_slot=False)</dl>
+
+<dl><dt><strong>__hash__</strong> = None</dl>
+
+<dl><dt><strong>__match_args__</strong> = ('pickup', 'destination', 'tariff', 'passengers')</dl>
+
+<dl><dt><strong>passengers</strong> = 1</dl>
+
+<dl><dt><strong>tariff</strong> = 'Standard'</dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="VehicleFamilyFactory">class <strong>VehicleFamilyFactory</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code">Abstract&nbsp;Factory&nbsp;для&nbsp;узгодженої&nbsp;сім'ї&nbsp;авто&nbsp;та&nbsp;оплати.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="VehicleFamilyFactory-create_car"><strong>create_car</strong></a>(self) -&gt; 'Car'</dt></dl>
+
+<dl><dt><a name="VehicleFamilyFactory-create_payment"><strong>create_payment</strong></a>(self)</dt></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>Optional</strong> = typing.Optional</td></tr></table>
+</body></html>

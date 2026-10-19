@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module controller</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">controller</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:d%3A%5Carhitecture%5Ccontroller.py">d:\arhitecture\controller.py</a></td></tr></table>
+    <p><span class="code">Модуль&nbsp;контролера&nbsp;таксі.<br>
+Демонструє&nbsp;Dependency&nbsp;Inversion&nbsp;Principle&nbsp;(DIP).</span></p>
+<p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="builtins.html#object">builtins.object</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="controller.html#TaxiController">TaxiController</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="TaxiController">class <strong>TaxiController</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#TaxiController">TaxiController</a>(notifier:&nbsp;interfaces.INotifier,&nbsp;drivers:&nbsp;List[models.BaseDriver])<br>
+&nbsp;<br>
+DIP&nbsp;(Принцип&nbsp;інверсії&nbsp;залежностей):&nbsp;Клас&nbsp;<a href="#TaxiController">TaxiController</a><br>
+залежить&nbsp;від&nbsp;абстракції&nbsp;INotifier,&nbsp;а&nbsp;не&nbsp;від&nbsp;конкретного&nbsp;SmsNotifier.<br>
+Також&nbsp;він&nbsp;приймає&nbsp;IPaymentMethod,&nbsp;не&nbsp;знаючи,&nbsp;чи&nbsp;це&nbsp;картка,&nbsp;чи&nbsp;готівка.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="TaxiController-__init__"><strong>__init__</strong></a>(self, notifier: interfaces.INotifier, drivers: List[models.BaseDriver])</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<dl><dt><a name="TaxiController-process_order"><strong>process_order</strong></a>(self, client: models.Client, distance: float, payment_method: interfaces.IPaymentMethod) -&gt; Optional[trip.Trip]</dt></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>List</strong> = typing.List<br>
+<strong>Optional</strong> = typing.Optional</td></tr></table>
+</body></html>

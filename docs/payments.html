@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module payments</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">payments</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:d%3A%5Carhitecture%5Cpayments.py">d:\arhitecture\payments.py</a></td></tr></table>
+    <p><span class="code">Модуль&nbsp;методів&nbsp;оплати.<br>
+Демонструє&nbsp;принципи&nbsp;OCP&nbsp;та&nbsp;LSP.</span></p>
+<p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="interfaces.html#IPaymentMethod">interfaces.IPaymentMethod</a>(<a href="abc.html#ABC">abc.ABC</a>)
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="payments.html#CardPayment">CardPayment</a>
+</dt><dt class="heading-text"><a href="payments.html#CashPayment">CashPayment</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="CardPayment">class <strong>CardPayment</strong></a>(<a href="interfaces.html#IPaymentMethod">interfaces.IPaymentMethod</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#CardPayment">CardPayment</a>(card_number:&nbsp;str)<br>
+&nbsp;<br>
+Оплата&nbsp;картою&nbsp;(OCP).<br>
+Система&nbsp;відкрита&nbsp;для&nbsp;розширення&nbsp;(можна&nbsp;додати&nbsp;CryptoPayment),<br>
+але&nbsp;закрита&nbsp;для&nbsp;модифікації.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="payments.html#CardPayment">CardPayment</a></dd>
+<dd><a href="interfaces.html#IPaymentMethod">interfaces.IPaymentMethod</a></dd>
+<dd><a href="abc.html#ABC">abc.ABC</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="CardPayment-__init__"><strong>__init__</strong></a>(self, card_number: str)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<dl><dt><a name="CardPayment-process_payment"><strong>process_payment</strong></a>(self, amount: float) -&gt; bool</dt></dl>
+
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>__abstractmethods__</strong> = frozenset()</dl>
+
+<hr>
+Data descriptors inherited from <a href="interfaces.html#IPaymentMethod">interfaces.IPaymentMethod</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="CashPayment">class <strong>CashPayment</strong></a>(<a href="interfaces.html#IPaymentMethod">interfaces.IPaymentMethod</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code">Оплата&nbsp;готівкою&nbsp;(OCP).<br>
+LSP:&nbsp;Цей&nbsp;клас&nbsp;може&nbsp;безболісно&nbsp;замінити&nbsp;<a href="interfaces.html#IPaymentMethod">IPaymentMethod</a>&nbsp;у&nbsp;будь-якій&nbsp;частині&nbsp;програми.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="payments.html#CashPayment">CashPayment</a></dd>
+<dd><a href="interfaces.html#IPaymentMethod">interfaces.IPaymentMethod</a></dd>
+<dd><a href="abc.html#ABC">abc.ABC</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="CashPayment-process_payment"><strong>process_payment</strong></a>(self, amount: float) -&gt; bool</dt></dl>
+
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>__abstractmethods__</strong> = frozenset()</dl>
+
+<hr>
+Data descriptors inherited from <a href="interfaces.html#IPaymentMethod">interfaces.IPaymentMethod</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table></td></tr></table>
+</body></html>
